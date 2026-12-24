@@ -15,6 +15,7 @@ public class User {
     @OneToMany(mappedBy = "user",
             fetch = FetchType.LAZY,
             orphanRemoval = true)
+    @OrderBy("id ASC")
     private List<Account> accountList;
 
     public User() {

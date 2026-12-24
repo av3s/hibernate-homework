@@ -18,6 +18,7 @@ public class SessionHelper {
     public void startInSession(Consumer<Session> action) {
         try(Session session = sessionFactory.openSession()){
             action.accept(session);
+
         }
     }
 

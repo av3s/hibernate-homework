@@ -11,12 +11,10 @@ import sorokin.java.course.user.UserService;
 public class AccountCloseCommand implements OperationCommand {
 
     private final AccountService accountService;
-    private final UserService userService;
     private final ConsoleInput consoleInput;
 
-    public AccountCloseCommand(AccountService accountService, UserService userService, ConsoleInput consoleInput) {
+    public AccountCloseCommand(AccountService accountService, ConsoleInput consoleInput) {
         this.accountService = accountService;
-        this.userService = userService;
         this.consoleInput = consoleInput;
     }
 

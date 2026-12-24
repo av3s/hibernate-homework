@@ -27,12 +27,12 @@ public class UserService {
 
     public User createUser(String login) {
         String normalizedLogin = validateLogin(login);
-          return transactionHelper.executeInTransaction(s -> {
-              User user = new User(normalizedLogin);
-              s.persist(user);
-              accountService.createAccount(user, s);
-              return user;
-          }) ;
+        return transactionHelper.executeInTransaction(s -> {
+            User user = new User(normalizedLogin);
+            s.persist(user);
+            user.addAccount(accountService.createAccount(user, s));
+            return user;
+        });
     }
 
     public User findUserById(Integer id) {
@@ -60,6 +60,7 @@ public class UserService {
         });
 
     }
+
     private String validateLogin(String login) {
         if (login == null || login.isBlank()) {
             throw new IllegalArgumentException("login must not be blank");
